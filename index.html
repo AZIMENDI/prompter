@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Prompter">
+  <meta name="theme-color" content="#000000">
+  <title>Prompter</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Inter:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Prompter: the dark reading area right under the front camera -->
+    <section id="prompter" class="prompter" aria-label="Mətn">
+      <div class="prompter__glow" aria-hidden="true"></div>
+      <div class="prompter__viewport" id="viewport">
+        <div class="prompter__track" id="track"></div>
+      </div>
+      <div class="speed-handle" id="speedHandle" role="slider" aria-label="Sürət" aria-valuemin="1" aria-valuemax="10">
+        <span class="speed-handle__label">sürət</span>
+        <span class="speed-handle__value" id="speedValue">4</span>
+      </div>
+      <div class="paused-hint" id="pausedHint">Toxun, başlasın</div>
+    </section>
+
+    <!-- Camera sheet; its top handle resizes the text area -->
+    <section id="sheet" class="sheet" aria-label="Kamera">
+      <video id="preview" class="sheet__video" playsinline muted autoplay></video>
+      <div class="sheet__shade" aria-hidden="true"></div>
+      <div class="sheet__handle" id="handle" aria-label="Paneli çək"><span></span></div>
+
+      <div class="rec-timer" id="recTimer" hidden><span class="rec-dot"></span><span id="recClock">00:00</span></div>
+      <div class="badge" id="lowLight" hidden><span data-icon="sun" data-size="18"></span>Az işıq</div>
+
+      <div class="col col--left">
+        <button class="round" id="btnLight" data-icon="sun" aria-label="Üz işığı"></button>
+        <button class="round" id="btnSettings" data-icon="gear" aria-label="Ayarlar"></button>
+      </div>
+      <div class="col col--right">
+        <button class="round" id="btnMirror" data-icon="mirror" aria-label="Mətni güzgülə"></button>
+        <button class="round" id="btnFlip" data-icon="flip" aria-label="Kameranı çevir"></button>
+      </div>
+
+      <div class="level" id="level" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="98" class="level__ring"/>
+          <line x1="2" y1="100" x2="66" y2="100" class="level__ref"/>
+          <line x1="134" y1="100" x2="198" y2="100" class="level__ref"/>
+          <line x1="66" y1="100" x2="134" y2="100" class="level__bar" id="levelBar"/>
+        </svg>
+      </div>
+
+      <div class="zoom" id="zoom" hidden>
+        <button class="zoom__btn is-on" data-zoom="1">1×</button>
+        <button class="zoom__btn" data-zoom="1.5">1.5×</button>
+      </div>
+
+      <div class="font-wheel" id="fontWheel" role="slider" aria-label="Şrift ölçüsü">
+        <span class="font-wheel__n" id="fontUp">22</span>
+        <span class="font-wheel__n is-current" id="fontCur">20</span>
+        <span class="font-wheel__n" id="fontDown">18</span>
+      </div>
+
+      <div class="countdown" id="countdown" hidden>3</div>
+
+      <nav class="dock">
+        <button class="round round--dock" id="btnTop" data-icon="up" aria-label="Əvvələ qayıt"></button>
+        <button class="rec" id="btnRec" aria-label="Yazmağa başla"><span class="rec__core"></span></button>
+        <button class="round round--dock" id="btnScripts" data-icon="script" aria-label="Ssenarilər"></button>
+        <button class="round round--dock" id="btnTakes" data-icon="takes" aria-label="Çəkilişlər">
+          <span class="dot-count" id="takesCount" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="cam-error" id="camError" hidden></div>
+    </section>
+
+    <div class="ring-light" aria-hidden="true"></div>
+
+    <!-- Start screen (needs a tap for camera + motion permission on iOS) -->
+    <div class="start" id="start">
+      <div class="start__glow"></div>
+      <h1 class="start__title">Prompter</h1>
+      <p class="start__text">Mətn kameranın düz altında görünür. Linzaya baxırmış kimi oxuyursan.</p>
+      <button class="btn btn--primary" id="btnStart">Kameranı aç</button>
+      <p class="start__hint">Tətbiq kimi açmaq üçün: Safari-də <b>Paylaş</b> → <b>Ana ekrana əlavə et</b></p>
+    </div>
+
+    <div class="modal" id="modal" hidden>
+      <div class="modal__panel" id="modalPanel"></div>
+    </div>
+    <div class="toast" id="toast" hidden></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
