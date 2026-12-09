@@ -2,14 +2,14 @@
 
 export const FONT_MIN = 12;
 export const FONT_MAX = 40;
-export const RESOLUTIONS = ['1080'];
+export const RESOLUTIONS = ['4k'];
 
 export const DEFAULT_SETTINGS = Object.freeze({
   fontSize: 20,
   speed: 4,
   mirror: false,
   countdown: true,
-  resolution: '1080',
+  resolution: '4k',
   facing: 'user',
   sheetRatio: 0.58,
   ringLight: false,

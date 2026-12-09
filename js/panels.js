@@ -210,14 +210,14 @@ function range(min, max, value, onInput) {
 
 export function openSettings(ctx) {
   const s = ctx.getSettings();
-  const format = el('span', { class: 'set-row__sub', style: 'font-size:15px;color:#fff', text: ctx.getFormatText?.() ?? '1080p · 30 fps' });
+  const format = el('span', { class: 'set-row__sub', style: 'font-size:15px;color:#fff', text: ctx.getFormatText?.() ?? '4K · 30 fps' });
 
   const body = el('div', {}, [
     row('Sürət', 'Soldakı tutacaqla da dəyişir', range(1, 10, s.speed, (v) => ctx.setSetting('speed', v))),
     row('Şrift ölçüsü', 'Sağdakı təkərlə də dəyişir', range(12, 40, s.fontSize, (v) => ctx.setSetting('fontSize', v))),
     row('Güzgü rejimi', 'Teleprompter şüşəsi üçün mətni çevirir', toggle(s.mirror, (v) => ctx.setSetting('mirror', v))),
     row('Geri sayım', 'Yazıdan əvvəl 3 saniyə', toggle(s.countdown, (v) => ctx.setSetting('countdown', v))),
-    row('Video keyfiyyəti', 'Sabit: 1080p, 30 kadr/saniyə', format),
+    row('Video keyfiyyəti', '4K, 30 kadr/saniyə. Telefon verməsə, ən yaxın ölçü', format),
     row('Səslə izləmə', 'Danışdıqca mətn özü gedir. Növbəti versiyada.', el('span', { class: 'set-row__sub', text: 'tezliklə' })),
     el('p', { class: 'set-row__sub', style: 'padding:16px 2px 0;line-height:1.6', text: 'İdarə: mətnə toxun, dayanır və ya başlayır. Barmaqla sürüşdürsən, geri-irəli gedir. Kamera panelinin yuxarısındakı xətti çəkəndə mətn sahəsi böyüyür və ya kiçilir.' }),
   ]);

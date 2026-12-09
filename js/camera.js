@@ -1,7 +1,9 @@
 // Camera + microphone stream.
 
-// Fixed recording format: 1080p at 30 fps.
+// Recording format: ask for 4K at 30 fps; the browser falls back to the
+// nearest size the camera allows (usually 1080p).
 const SIZES = {
+  '4k': { width: 3840, height: 2160 },
   '1080': { width: 1920, height: 1080 },
 };
 export const TARGET_FPS = 30;
@@ -10,8 +12,8 @@ export function isCameraSupported() {
   return Boolean(navigator.mediaDevices?.getUserMedia);
 }
 
-export async function openCamera({ facing = 'user', resolution = '1080' } = {}) {
-  const size = SIZES[resolution] ?? SIZES['1080'];
+export async function openCamera({ facing = 'user', resolution = '4k' } = {}) {
+  const size = SIZES[resolution] ?? SIZES['4k'];
   const video = {
     facingMode: { ideal: facing },
     width: { ideal: size.width },
@@ -32,8 +34,9 @@ export async function openCamera({ facing = 'user', resolution = '1080' } = {}) 
 
 export function streamFormatText(stream) {
   const s = stream?.getVideoTracks()[0]?.getSettings?.();
-  if (!s?.width || !s?.height) return '1080p · 30 fps';
+  if (!s?.width || !s?.height) return '4K · 30 fps';
   const p = Math.min(s.width, s.height);
+  if (p >= 2160) return `4K · ${Math.round(s.frameRate || TARGET_FPS)} fps`;
   const fps = Math.round(s.frameRate || TARGET_FPS);
   return `${p}p · ${fps} fps`;
 }
