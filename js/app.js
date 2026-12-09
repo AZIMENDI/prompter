@@ -7,7 +7,7 @@ import { isLevel, requestMotionPermission, watchRoll } from './level.js';
 import { watchLight } from './light.js';
 import { addScript, updateScript, removeScript, FONT_MIN, FONT_MAX } from './model.js';
 import { loadScripts, saveScripts, loadSettings, saveSettings, newId, putTake, listTakes } from './store.js';
-import { openCamera, stopStream, zoomRange, setZoom, cameraErrorText, isCameraSupported } from './camera.js';
+import { openCamera, stopStream, zoomRange, setZoom, cameraErrorText, isCameraSupported, streamFormatText } from './camera.js';
 import { createTakeRecorder, isRecordingSupported } from './recorder.js';
 import { openScripts, openTakes, openSettings, closeModal } from './panels.js';
 
@@ -369,6 +369,7 @@ const panelCtx = {
   getScripts: () => scripts,
   getActiveId: () => activeScript()?.id ?? null,
   getSettings: () => settings,
+  getFormatText: () => streamFormatText(stream),
   setSetting,
   toast,
   refreshTakes,

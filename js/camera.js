@@ -1,10 +1,10 @@
 // Camera + microphone stream.
 
+// Fixed recording format: 1080p at 30 fps.
 const SIZES = {
-  '720': { width: 1280, height: 720 },
   '1080': { width: 1920, height: 1080 },
-  '4k': { width: 3840, height: 2160 },
 };
+export const TARGET_FPS = 30;
 
 export function isCameraSupported() {
   return Boolean(navigator.mediaDevices?.getUserMedia);
@@ -16,7 +16,7 @@ export async function openCamera({ facing = 'user', resolution = '1080' } = {}) 
     facingMode: { ideal: facing },
     width: { ideal: size.width },
     height: { ideal: size.height },
-    frameRate: { ideal: 30 },
+    frameRate: { ideal: TARGET_FPS, max: TARGET_FPS },
   };
   const audio = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
   try {
@@ -28,6 +28,14 @@ export async function openCamera({ facing = 'user', resolution = '1080' } = {}) 
     }
     throw err;
   }
+}
+
+export function streamFormatText(stream) {
+  const s = stream?.getVideoTracks()[0]?.getSettings?.();
+  if (!s?.width || !s?.height) return '1080p · 30 fps';
+  const p = Math.min(s.width, s.height);
+  const fps = Math.round(s.frameRate || TARGET_FPS);
+  return `${p}p · ${fps} fps`;
 }
 
 export function stopStream(stream) {

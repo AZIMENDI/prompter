@@ -2,7 +2,7 @@
 
 export const FONT_MIN = 12;
 export const FONT_MAX = 40;
-export const RESOLUTIONS = ['720', '1080', '4k'];
+export const RESOLUTIONS = ['1080'];
 
 export const DEFAULT_SETTINGS = Object.freeze({
   fontSize: 20,
